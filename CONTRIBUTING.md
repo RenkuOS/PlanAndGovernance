@@ -34,8 +34,8 @@ approved and CI is green. You do not need write access.
 
 **What CI checks.** `policy checks`, `build x86_64`, and `boot x86_64` must all pass before a
 merge is possible. Every pull request also builds and boots 32-bit x86 as the `x86_gcc2h`
-hybrid. Those two checks are advisory for now and do not block a merge, but please fix what
-they find (see [Code must build with gcc 2.95](#code-must-build-with-gcc-295)).
+hybrid. A failure there that your change causes blocks the merge. If `main` fails the same
+way, it is not yours to fix (see [Code must build with gcc 2.95](#code-must-build-with-gcc-295)).
 
 **What will block your pull request:**
 
@@ -109,8 +109,8 @@ Our 32-bit x86 build is the `x86_gcc2h` hybrid, as upstream Haiku's is. Much of 
 including `libbe`, is compiled with gcc 2.95 so that BeOS-era binaries keep working. That
 compiler supports only part of C++98, so C++11 and later features fail there even when
 x86_64 builds cleanly. For example, a header using `override` broke the hybrid build, which
-is why Haiku's public headers avoid it. The `build x86_gcc2h` check catches this. It is advisory today and will become
-required once it has been reliably green.
+is why Haiku's public headers avoid it. The `build x86_gcc2h` check catches this,
+and a failure your change causes blocks the merge.
 
 If that check fails on your change, look at how the surrounding code solves the same problem
 and follow it. If you are stuck, ask in the pull request.
