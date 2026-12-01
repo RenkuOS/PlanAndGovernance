@@ -31,7 +31,7 @@ protected. On every pull request the forge enforces:
 | Review threads resolved before merge | Yes | Branch protection |
 | Admins bound by all of the above | **No** — admins can bypass branch protection | Branch protection |
 | Green CI before merge | Yes — `policy checks`, `build x86_64`, `boot x86_64` | Branch protection |
-| 32-bit x86 builds and boots | Advisory — `build x86_gcc2h` and `boot x86_gcc2h` run but do not block | `pr-gate.yml` |
+| 32-bit x86 builds and boots | Not by the forge — `build x86_gcc2h` and `boot x86_gcc2h` run, and a failure the change causes blocks the merge (decided 2026-11-30) | `pr-gate.yml`, judged by the reviewer |
 | `Signed-off-by:` on every commit (§1.1) | Yes, blocking | `lint.yml` |
 | `Ported-from:` / `Ported-from-license:` paired (§1.3) | Yes, blocking | `lint.yml` |
 | SPDX identifier on new files | Yes, blocking | `lint.yml` |
@@ -68,9 +68,10 @@ The gaps, stated here so they are countable rather than discovered during an arg
   running one.
 - **x86.** Tier 1 is x86 and x86_64 under D4. Pure x86 cannot be built, because upstream's
   pure-x86 package snapshot 404s. Since 2026-10-07, 32-bit x86 has been built and booted on
-  every pull request as the `x86_gcc2h` hybrid, which is how upstream Haiku builds it. Those
-  checks are advisory and will become required once they have been green for a while.
-  `pr-gate.yml` carries the reasoning. Much of the hybrid is compiled with gcc 2.95, so code
+  every pull request as the `x86_gcc2h` hybrid, which is how upstream Haiku builds it. Since
+  2026-11-30, a failure caused by the change blocks the merge. If `main` fails the same way, it
+  is not the author's problem. `pr-gate.yml` carries the reasoning.
+  Much of the hybrid is compiled with gcc 2.95, so code
   must build with it (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). The project may move away
   from gcc 2.95 if the group agrees to it.
 - **Admins.** Branch protection does not bind admins, and every account with write access is
@@ -283,7 +284,8 @@ Tier 1 is x86 and x86_64 (D4). Both must build and boot for any change to merge;
 that breaks 32-bit is as blocking as one that breaks 64-bit. 
 
 > **Partly in force.** 32-bit x86 is built and booted on every pull request as the
-> `x86_gcc2h` hybrid, but only x86_64 blocks a merge today. See Current state above.
+> `x86_gcc2h` hybrid. A failure there caused by the change blocks the merge, unless `main` fails
+> the same way. Pure x86 is not built. See Current state above.
 
 
 This is deliberate — it is
